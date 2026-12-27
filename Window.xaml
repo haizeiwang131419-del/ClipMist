@@ -1,0 +1,99 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="轻贴 · 剪贴板" Width="354" Height="464" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" AllowsTransparency="True" Background="Transparent" Topmost="True"
+ FontFamily="Microsoft YaHei UI" FontSize="13" Foreground="#1D2028" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources><!--THEME--></Window.Resources>
+ <Grid>
+ <Border Margin="10" CornerRadius="16" Background="#F7F8FC" IsHitTestVisible="False">
+ <Border.Effect><DropShadowEffect BlurRadius="15" ShadowDepth="3" Opacity=".18" Color="#182235"/></Border.Effect>
+ </Border>
+ <Border Margin="10" CornerRadius="16" Background="#F7F8FC" BorderThickness="1" BorderBrush="#DADFE8">
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <DockPanel Margin="11,0,8,0">
+   <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+    <Button Name="Help" Style="{StaticResource RoundButton}" ToolTip="使用指南" FontFamily="Segoe MDL2 Assets" Content="&#xE897;" FontSize="16"/>
+    <Button Name="Pin" Style="{StaticResource RoundButton}" Margin="4,0" FontFamily="Segoe MDL2 Assets" FontSize="15"/>
+    <Button Name="Hide" Style="{StaticResource RoundButton}" ToolTip="隐藏面板 · Esc" FontFamily="Segoe MDL2 Assets" Content="&#xE711;"/>
+   </StackPanel>
+   <Grid Name="Grip" Background="Transparent" Cursor="SizeAll" ToolTip="按住这里拖动面板">
+    <StackPanel Orientation="Horizontal">
+     <Border Width="26" Height="26" CornerRadius="7">
+      <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0.5,1"><GradientStop Color="#58B6FF"/><GradientStop Color="#006AEF" Offset="1"/></LinearGradientBrush></Border.Background>
+      <Grid><Rectangle Margin="6,5,10,8" RadiusX="2.6" RadiusY="2.6" Stroke="White" StrokeThickness="1.6"/><Rectangle Margin="10,8,5,5" RadiusX="2.6" RadiusY="2.6" Stroke="White" StrokeThickness="1.6" Fill="#2587FF"/></Grid>
+     </Border>
+     <TextBlock Text="轻贴" FontSize="16" FontWeight="Bold" Margin="8,0" VerticalAlignment="Center"/>
+     <Border Background="#E9ECF4" CornerRadius="6" Padding="8,3" VerticalAlignment="Center"><TextBlock Text="Ctrl + &#x60;" Name="Hotkey" FontFamily="Segoe UI" FontWeight="SemiBold" Foreground="#576375" ToolTip="显示或隐藏面板，反引号在数字 1 左边"/></Border>
+    </StackPanel>
+   </Grid>
+  </DockPanel>
+  <Grid Name="Main" Grid.Row="1" Margin="10,0,10,8">
+   <Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition Height="32"/><RowDefinition Height="*"/><RowDefinition Height="43"/></Grid.RowDefinitions>
+   <Border Background="#EAEDF3" CornerRadius="11">
+    <DockPanel Margin="12,0,4,0">
+     <TextBlock VerticalAlignment="Center" Foreground="#6D788D" FontFamily="Segoe MDL2 Assets" Text="&#xE721;" FontSize="15" Margin="0,0,9,0"/>
+     <Button DockPanel.Dock="Right" Name="Reset" Style="{StaticResource RoundButton}" Content="&#xE894;" FontFamily="Segoe MDL2 Assets" ToolTip="取消搜索"/>
+     <Grid>
+      <TextBlock Name="Placeholder" Text="搜索剪贴记录" VerticalAlignment="Center" Foreground="#687389" IsHitTestVisible="False"/>
+      <TextBox Name="Search" FontSize="14" BorderThickness="0" Background="Transparent" Padding="0" VerticalContentAlignment="Center"/>
+     </Grid>
+    </DockPanel>
+   </Border>
+   <DockPanel Grid.Row="1">
+    <Button Name="Clear" Style="{StaticResource RoundButton}" DockPanel.Dock="Right" Content="清空全部" Width="68" Foreground="#677186" FontSize="12"/>
+    <Button Name="Select" Style="{StaticResource RoundButton}" DockPanel.Dock="Right" Content="全选" Width="46" Foreground="#0066CF" FontSize="12"/>
+    <TextBlock Name="Count" VerticalAlignment="Center" Foreground="#626C80" Margin="3,0,0,0"/>
+   </DockPanel>
+   <ListBox Name="Clips" Grid.Row="2" ItemContainerStyle="{StaticResource ClipRow}" ItemTemplate="{StaticResource ClipTemplate}" SelectionMode="Extended" ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"/>
+   <StackPanel Name="Empty" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,26">
+    <Grid Height="88" Width="110">
+     <Border Width="54" Height="64" Background="#DCE9FF" CornerRadius="11" RenderTransformOrigin=".5,.5"><Border.RenderTransform><RotateTransform Angle="-14"/></Border.RenderTransform></Border>
+     <Border Width="54" Height="64" Margin="22,7,0,0" BorderThickness="1" BorderBrush="#B8D7FF" Background="White" CornerRadius="11" RenderTransformOrigin=".5,.5">
+      <Border.RenderTransform><RotateTransform Angle="9"/></Border.RenderTransform>
+      <StackPanel VerticalAlignment="Center" Margin="11,0"><Rectangle Height="4" RadiusX="2" RadiusY="2" Fill="#2183FA"/><Rectangle Height="4" RadiusX="2" RadiusY="2" Margin="0,7" Fill="#92C4FF"/><Rectangle Height="4" RadiusX="2" RadiusY="2" Fill="#92C4FF" Width="17" HorizontalAlignment="Left"/></StackPanel>
+     </Border>
+    </Grid>
+    <TextBlock Name="EmptyTitle" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,12,0,9"/>
+    <TextBlock Name="EmptyText" Foreground="#626E82" TextAlignment="Center" LineHeight="23"/>
+    <Button Name="Learn" Content="看看怎么用" HorizontalAlignment="Center" Style="{StaticResource RoundButton}" Background="#E6F0FF" Foreground="#0066D9" Width="114" Margin="0,20,0,0"/>
+   </StackPanel>
+   <DockPanel Grid.Row="3" Margin="1,3,1,0">
+    <Button Name="Sequence" Style="{StaticResource PrimaryButton}" DockPanel.Dock="Right" Content="顺序粘贴" VerticalAlignment="Center" Height="32" Width="71" FontSize="12" Padding="3,1"/>
+    <Button Name="Merge" DockPanel.Dock="Right" Margin="0,0,4,0" Style="{StaticResource RoundButton}" ToolTip="按复制顺序合并 · Ctrl + C" Background="#E1EFFF" Foreground="#0067CE" Height="32" Width="66" FontSize="12" Content="合并复制" Visibility="Collapsed"/>
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock Name="Status" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+     <TextBlock Name="Hint" Foreground="#626E82" Margin="0,2,0,0" FontSize="11.5" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+   </DockPanel>
+  </Grid>
+  <Border Name="Guide" Grid.Row="1" Background="#F7F8FC" Visibility="Collapsed" Margin="13,0,13,10">
+   <DockPanel>
+    <Button DockPanel.Dock="Bottom" Name="Done" Style="{StaticResource PrimaryButton}" Height="36" Content="返回剪贴板"/>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="2,3,0,12">
+     <StackPanel>
+      <TextBlock Text="轻贴使用指南" FontSize="20" FontWeight="Bold"/>
+      <TextBlock Name="GuideText" TextWrapping="Wrap" LineHeight="20" Foreground="#48566B">
+       <LineBreak/><Bold Foreground="#0768D3">01　复制一条</Bold><LineBreak/>照常用 Ctrl + C 复制文字、文件，或用 Win + Shift + S 截图。点一下记录就能重新复制，回到目标位置按 Ctrl + V。面板会一直开着。<LineBreak/>
+       <LineBreak/><Bold Foreground="#0768D3">02　多选后，选一种粘贴方式</Bold><LineBreak/>按住 Ctrl 逐条点选，或单击第一条再按住 Shift 点最后一条。顺序都是从最早到最新。<LineBreak/>一起贴　选中多张图或图文，按 Ctrl + C 或点「整组复制」。显示「已就绪」后，2 分钟内在微信、Slack、Codex 或 Teams 等桌面版输入框按一次 Ctrl + V 并松开。文字可编辑，图片逐张添加。浏览器等可先点「其他应用」，只对这组有效。完成前别切换对话。纯文字仍可按 Ctrl + C 合并复制。<LineBreak/>逐条贴　点「顺序粘贴」，切到输入框，每按一次 Ctrl + Alt + &#x60; 粘贴一条。图片和混合内容也适用。<LineBreak/>
+       <LineBreak/><Bold Foreground="#0768D3">03　移动和收起</Bold><LineBreak/>拖动顶部标题移动面板，点图钉切换置顶。按 Esc 隐藏，用标题旁的快捷键或托盘图标重新打开。<LineBreak/>
+       <LineBreak/><Bold Foreground="#0768D3">04　管理记录</Bold><LineBreak/>点右侧垃圾桶单独删除。「清空全部」只清轻贴历史，系统剪贴板仍保留当前内容。最近 200 条在本机加密保存，总量约 100 MB，单条上限 16 MB。右键托盘图标可暂停记录或退出。
+      </TextBlock>
+     </StackPanel>
+    </ScrollViewer>
+   </DockPanel>
+  </Border>
+  <Border Name="Dialog" Grid.RowSpan="2" Visibility="Collapsed" Background="#440F1A2B" CornerRadius="20">
+   <Border VerticalAlignment="Center" Margin="16" Background="White" CornerRadius="17" Padding="22">
+    <StackPanel>
+     <TextBlock Text="清空全部记录？" FontSize="18" FontWeight="Bold"/>
+     <TextBlock Margin="0,10,0,18" TextWrapping="Wrap" Foreground="#606B80" LineHeight="21" Text="轻贴里的所有历史记录都会被删除，无法撤销。系统剪贴板里的当前内容会保留。"/>
+     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+      <Button Name="Cancel" Style="{StaticResource RoundButton}" Content="取消" Width="66" Margin="0,0,8,0"/>
+      <Button Name="Erase" Style="{StaticResource PrimaryButton}" Background="#D63737" Content="确认清空"/>
+     </StackPanel>
+    </StackPanel>
+   </Border>
+  </Border>
+ </Grid>
+ </Border>
+ </Grid>
+</Window>
